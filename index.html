@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rex · my best friend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f5efe9;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 20px;
+        }
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: white;
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 20px 30px -10px rgba(100, 70, 40, 0.2);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem 2rem;
+            text-align: center;
+            border: 2px solid #f0d9c6;
+        }
+        h1 {
+            font-size: 3rem;
+            color: #5e3c23;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        h1 span {
+            font-size: 2.8rem;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+        }
+        .sub {
+            color: #a6794e;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #e7cfb5;
+            padding-bottom: 0.8rem;
+        }
+        .profile-pic-area {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            margin: 0 auto 1.8rem auto;
+            border: 6px solid #e7c9ac;
+            box-shadow: 0 8px 0 #ac8b68;
+            transition: 0.2s ease;
+            overflow: hidden;
+            position: relative;
+            background: #faeede;
+        }
+        
+        .profile-pic-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        
+        .about {
+            background: #fff9f3;
+            padding: 1.5rem 1.8rem;
+            border-radius: 40px 40px 30px 30px;
+            border: 2px solid #eedbcb;
+            margin: 1.5rem 0 1rem 0;
+            text-align: left;
+        }
+        .about h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4b3621;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+        .about h2 i {
+            font-size: 1.8rem;
+        }
+        .about p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #2e241b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .video-section {
+            margin: 2.5rem 0 1.5rem 0;
+        }
+        
+        .video-section h2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #4b3621;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        
+        .video-section h2 i {
+            color: #b98a5f;
+            font-size: 1.8rem;
+        }
+        
+        .video-card {
+            background: #fff9f3;
+            border-radius: 30px;
+            padding: 30px 20px;
+            border: 3px solid #e7c9ac;
+            box-shadow: 0 8px 0 #ac8b68;
+            margin-bottom: 1rem;
+        }
+        
+        .youtube-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: #c4302b;
+            color: white;
+            text-decoration: none;
+            padding: 18px 35px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 6px 0 #8a1f1a;
+            transition: all 0.2s ease;
+            margin: 10px 0;
+        }
+        
+        .youtube-link i {
+            font-size: 2rem;
+        }
+        
+        .youtube-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #8a1f1a;
+        }
+        
+        .youtube-link:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #8a1f1a;
+        }
+        
+        .video-note {
+            margin-top: 15px;
+            color: #7b5839;
+            font-size: 1rem;
+        }
+        
+        .video-caption {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5e3c23;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .dog-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 1.5rem;
+            color: #7b5839;
+            font-weight: 500;
+        }
+        .dog-details div {
+            background: #f5e1d0;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        footer {
+            margin-top: 2rem;
+            font-size: 1rem;
+            color: #ac8b6b;
+        }
+        hr {
+            border: 1px solid #eedbcb;
+            margin: 1rem 0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <span></span>  Rex  <span></span>
+        </h1>
+        <div class="sub">the goodest boy</div>
+
+        <div class="profile-pic-area">
+            <img src="assets/alexander-naglestad-HXJs7qJn0sI-unsplash.jpg" alt="Rex">
+        </div>
+
+        <div class="about">
+            <h2>
+                <i class="fas fa-paw" style="color: #b98a5f;"></i> 
+                about rex
+            </h2>
+            <p>
+                Rex is a cheerful, tail-wagging bundle of energy. He loves long walks in the park, chasing squirrels (he has never caught one, but that doesn't stop him!), and stealing socks as if they're treasures. By night, he transforms into a professional couch warmer and the best cuddle buddy. His favourite toy is a squeaky hedgehog that goes everywhere with him. Rex believes everyone he meets is a new friend — and he's usually right.
+            </p>
+            <p style="margin-top: 12px; font-style: italic; color:#836545;">
+                When he's not napping, Rex is mastering the art of begging for treats with those irresistible puppy eyes.
+            </p>
+        </div>
+
+        <div class="video-section">
+            <h2>
+                <i class="fas fa-video"></i> 
+                Rex in Action
+                <i class="fas fa-paw"></i>
+            </h2>
+            
+            <div class="video-card">
+                <!-- Simple YouTube link button -->
+                <a href="https://youtube.com/shorts/kmltmKOggeU" target="_blank" class="youtube-link">
+                    <i class="fab fa-youtube"></i> Watch Rex on YouTube
+                </a>
+                
+                <div class="video-note">
+                    Click the button above to watch Rex's video on YouTube
+                </div>
+                
+                <div class="video-caption">
+                    <i class="fas fa-dog"></i> See Rex being his adorable self <i class="fas fa-heart" style="color: #ff9e7a;"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="dog-details">
+            <div><i class="fas fa-bone"></i> 4 months old</div>
+            <div><i class="fas fa-tree"></i> loves digging</div>
+            <div><i class="fas fa-football"></i> fetch pro</div>
+        </div>
+
+        <hr>
+        <footer>
+            <i class="fas fa-camera"></i> profile picture · <i class="fas fa-video"></i> video link for Rex
+        </footer>
+    </div>
+</body>
+</html>
